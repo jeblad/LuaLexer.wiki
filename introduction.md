@@ -2,9 +2,9 @@
 
 ## Usage
 
-Usage call for a single module, provided as `Module:Simple`, would be like this
+Usage call for a single module, provided as `Module:Call` (or [call.lua](call.lua)), would be like this
 
-    mw.lexer( 'Module:Test' )
+    mw.lexPage( 'Module:Test' )
 
 Given that the page is recognized as a module containing code the lexer can parse, that is it has the correct content model, it will build a table containing a table entry for each line in the source file. Each found token will be added in the order they are found.
 
@@ -39,13 +39,10 @@ Each token can have one of the following types:
 
 ## Example
 
-For the following Lua code, provided as `Module:Test`:
+For the following Lua code, provided as `Module:Test1` (or [test1.lua](test1.lua)):
 
 ```lua
 -- comment
-function foo()
-	return 'bar'
-end
 ```
 
 This is what you get when you put it through the lexer:
@@ -60,77 +57,7 @@ This is what you get when you put it through the lexer:
       ["type"] = "comment",
     },
   },
-  {
-    {
-      ["data"] = "function",
-      ["posFirst"] = 1,
-      ["posLast"] = 8,
-      ["type"] = "keyword",
-    },
-    {
-      ["data"] = " ",
-      ["posFirst"] = 9,
-      ["posLast"] = 9,
-      ["type"] = "whitespace",
-    },
-    {
-      ["data"] = "foo",
-      ["posFirst"] = 10,
-      ["posLast"] = 12,
-      ["type"] = "ident",
-    },
-    {
-      ["data"] = "()",
-      ["posFirst"] = 13,
-      ["posLast"] = 14,
-      ["type"] = "symbol",
-    },
-  },
-  {
-    {
-      ["data"] = "	",
-      ["posFirst"] = 1,
-      ["posLast"] = 1,
-      ["type"] = "whitespace",
-    },
-    {
-      ["data"] = "return",
-      ["posFirst"] = 2,
-      ["posLast"] = 7,
-      ["type"] = "keyword",
-    },
-    {
-      ["data"] = " ",
-      ["posFirst"] = 8,
-      ["posLast"] = 8,
-      ["type"] = "whitespace",
-    },
-    {
-      ["data"] = "'",
-      ["posFirst"] = 9,
-      ["posLast"] = 9,
-      ["type"] = "string_start",
-    },
-    {
-      ["data"] = "bar",
-      ["posFirst"] = 10,
-      ["posLast"] = 12,
-      ["type"] = "string",
-    },
-    {
-      ["data"] = "'",
-      ["posFirst"] = 13,
-      ["posLast"] = 13,
-      ["type"] = "string_end",
-    },
-  },
-  {
-    {
-      ["data"] = "end",
-      ["posFirst"] = 1,
-      ["posLast"] = 3,
-      ["type"] = "keyword",
-    },
-  },
 }
 ```
+
+There are two other example modules provided for testing purposes; `Module:Test2` (or [test2.lua](test2.lua)) and  `Module:Test3` (or [test3.lua](test3.lua)). All test modules can be loaded as prepared pages.
