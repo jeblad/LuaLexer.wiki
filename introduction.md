@@ -49,3 +49,88 @@ end
 ```
 
 This is what you get when you put it through the lexer:
+
+```lua
+{
+  {
+    {
+      ["data"] = "-- comment",
+      ["posFirst"] = 1,
+      ["posLast"] = 10,
+      ["type"] = "comment",
+    },
+  },
+  {
+    {
+      ["data"] = "function",
+      ["posFirst"] = 1,
+      ["posLast"] = 8,
+      ["type"] = "keyword",
+    },
+    {
+      ["data"] = " ",
+      ["posFirst"] = 9,
+      ["posLast"] = 9,
+      ["type"] = "whitespace",
+    },
+    {
+      ["data"] = "foo",
+      ["posFirst"] = 10,
+      ["posLast"] = 12,
+      ["type"] = "ident",
+    },
+    {
+      ["data"] = "()",
+      ["posFirst"] = 13,
+      ["posLast"] = 14,
+      ["type"] = "symbol",
+    },
+  },
+  {
+    {
+      ["data"] = "	",
+      ["posFirst"] = 1,
+      ["posLast"] = 1,
+      ["type"] = "whitespace",
+    },
+    {
+      ["data"] = "return",
+      ["posFirst"] = 2,
+      ["posLast"] = 7,
+      ["type"] = "keyword",
+    },
+    {
+      ["data"] = " ",
+      ["posFirst"] = 8,
+      ["posLast"] = 8,
+      ["type"] = "whitespace",
+    },
+    {
+      ["data"] = "'",
+      ["posFirst"] = 9,
+      ["posLast"] = 9,
+      ["type"] = "string_start",
+    },
+    {
+      ["data"] = "bar",
+      ["posFirst"] = 10,
+      ["posLast"] = 12,
+      ["type"] = "string",
+    },
+    {
+      ["data"] = "'",
+      ["posFirst"] = 13,
+      ["posLast"] = 13,
+      ["type"] = "string_end",
+    },
+  },
+  {
+    {
+      ["data"] = "end",
+      ["posFirst"] = 1,
+      ["posLast"] = 3,
+      ["type"] = "keyword",
+    },
+  },
+}
+```
